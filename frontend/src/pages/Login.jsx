@@ -1,0 +1,34 @@
+import { useState, useContext } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
+
+export default function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const { loginUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await loginUser(email, password);
+      navigate('/');
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  return (
+    <div className="form-container">
+      <h2>Login</h2>
+      <form onSubmit={handleSubmit}>
+        <input type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} required />
+        <input type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} required />
+        <button type="submit" className="btn btn-green btn-full">Login</button>
+      </form>
+      <p style={{ marginTop: '15px', textAlign: 'center' }}>
+        Don't have an account? <Link to="/register">Register</Link>
+      </p>
+    </div>
+  );
+}
